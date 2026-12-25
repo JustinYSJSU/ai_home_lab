@@ -41,6 +41,7 @@ def chime():
 
 
 def speak(voice, text):
+    """Synthesize text to audio using Piper and play it via aplay."""
     # Drop markdown symbols so they are not read aloud
     text = re.sub(r"[*_`#|>]", "", text)
     with wave.open(REPLY_WAV, "wb") as wav:
@@ -49,6 +50,7 @@ def speak(voice, text):
 
 
 def ask(message):
+    """Send a message to the OpenClaw agent and return the reply."""
     try:
         result = subprocess.run(
             [OPENCLAW, "agent", "--agent", "main", "--message",
@@ -67,6 +69,7 @@ def ask(message):
 
 
 def start_mic():
+    """Start recording audio from the microphone subprocess."""
     return subprocess.Popen(
         ["arecord", "-q", "-D", MIC, "-f", "S16_LE", "-r", str(RATE),
          "-c", "1", "-t", "raw"],
@@ -74,11 +77,13 @@ def start_mic():
 
 
 def stop_mic(mic):
+    """Terminate and wait for the microphone subprocess."""
     mic.terminate()
     mic.wait()
 
 
 def main():
+    """Main loop: listen for wake word, capture commands, query OpenClaw, and speak replies."""
     SetLogLevel(-1)
     model = Model(MODEL_DIR)
     voice = PiperVoice.load(PIPER_MODEL)
