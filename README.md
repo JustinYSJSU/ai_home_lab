@@ -2,7 +2,8 @@
 
 A small home lab on a Raspberry Pi that combines local media serving, scheduled system checks and an AI agent you can talk to. It explores how an agent can help maintain a system and answer questions on demand through a microphone and speaker.
 
-## Capabilities
+<details>
+<summary><h2>Capabilities</h2></summary>
 
 | Capability | Summary |
 | --- | --- |
@@ -11,7 +12,10 @@ A small home lab on a Raspberry Pi that combines local media serving, scheduled 
 | [AI agent](#ai-agent) | Diagnoses the system, changes scripts and carries out tasks |
 | [Voice assistant](#voice-assistant) | Takes spoken requests and reads replies aloud |
 
-## Architecture
+</details>
+
+<details>
+<summary><h2>Architecture</h2></summary>
 
 ```mermaid
 flowchart TB
@@ -33,7 +37,10 @@ flowchart TB
     Media --> Devices[Devices on local network]
 ```
 
-## Hardware
+</details>
+
+<details>
+<summary><h2>Hardware</h2></summary>
 
 The lab runs on a CanaKit Raspberry Pi 4 4GB Starter Kit - 32GB (`PI4-4GB-STR32F-C4-BLK`).
 
@@ -48,7 +55,10 @@ The lab runs on a CanaKit Raspberry Pi 4 4GB Starter Kit - 32GB (`PI4-4GB-STR32F
 | Kit extras | Case, fan, heat sinks, USB-C power supply |
 | Audio | External microphone and speaker |
 
-## System checks
+</details>
+
+<details>
+<summary><h2>System checks</h2></summary>
 
 A local cron job runs the health check scripts on the Pi. The checks themselves are plain shell scripts, and OpenClaw is only used to escalate when there is an issue, by sending an alert to a chat channel.
 
@@ -59,17 +69,26 @@ A local cron job runs the health check scripts on the Pi. The checks themselves 
 
 The network check also logs every run to `~/net-log.csv`. Either script can be run with `test` to confirm that messages arrive.
 
-## AI agent
+</details>
+
+<details>
+<summary><h2>AI agent</h2></summary>
 
 [OpenClaw](https://github.com/openclaw/openclaw), running on Google Gemini 3.5 Flash, acts as the lab's agent and can work autonomously.
 
-## Voice assistant
+</details>
+
+<details>
+<summary><h2>Voice assistant</h2></summary>
 
 The assistant listens for the wake word, **“computer”** by default. A request can follow in the same breath, or after the assistant answers “Yes?”. A two-note chime confirms the request was heard, and the agent is asked to reply in one or two short sentences.
 
 The microphone is turned off while the assistant speaks, so it doesn't hear itself.
 
-## Components
+</details>
+
+<details>
+<summary><h2>Components</h2></summary>
 
 | Component | Role |
 | --- | --- |
@@ -80,16 +99,27 @@ The microphone is turned off while the assistant speaks, so it doesn't hear itse
 | [Piper](https://github.com/OHF-Voice/piper1-gpl) (`en_US-lessac-medium`) | Speech synthesis |
 | ALSA (`arecord`, `aplay`) | Audio recording and playback |
 
-## Testing
+</details>
+
+<details>
+<summary><h2>Testing</h2></summary>
 
 Unit tests in `tests/test_voice_claw.py` cover the chime, speech output, agent error handling and wake word behavior. Piper, Vosk and the audio commands are faked, so the tests need no models or audio hardware. The health check scripts do not have automated tests yet.
 
-## Privacy and security
+</details>
+
+<details>
+<summary><h2>Privacy and security</h2></summary>
 
 Speech recognition and synthesis run on the Pi. The agent's model is hosted by Google, so transcribed requests leave the local network. Health alerts also leave it, through the configured chat channel.
 
 The agent can act on the system, and anyone within earshot of the microphone can give it requests.
 
-## AI-generated code
+</details>
+
+<details>
+<summary><h2>AI-generated code</h2></summary>
 
 All code in this repository was initially generated with an LLM, with final human approval (Google Gemini 3.5 Flash & Claude Sonnet).
+
+</details>
