@@ -39,4 +39,4 @@ The agent can act on the system, and anyone within earshot of the microphone can
  
 ## AI-generated code
  
-All code in this repository was initially generated with an LLM (Google Gemini 3.5 Flash).
+All code in this repository was initially generated with an LLM, with final human approval (Google Gemini 3.5 Flash).
