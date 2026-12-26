@@ -33,6 +33,21 @@ flowchart TB
     Media --> Devices[Devices on local network]
 ```
 
+## Hardware
+
+The lab runs on a CanaKit Raspberry Pi 4 4GB Starter Kit - 32GB (`PI4-4GB-STR32F-C4-BLK`).
+
+| Part | Specification |
+| --- | --- |
+| Board | Raspberry Pi 4 Model B |
+| Processor | Broadcom BCM2711, quad-core Cortex-A72 (64-bit ARM) |
+| Memory | 4 GB LPDDR4 |
+| Storage | 32 GB microSD card |
+| Networking | Gigabit Ethernet, dual-band Wi-Fi, Bluetooth 5.0 |
+| Ports | 2 x USB 3.0, 2 x USB 2.0, 2 x micro HDMI, USB-C power |
+| Kit extras | Case, fan, heat sinks, USB-C power supply |
+| Audio | External microphone and speaker |
+
 ## System checks
 
 A local cron job runs the health check scripts on the Pi. The checks themselves are plain shell scripts, and OpenClaw is only used to escalate when there is an issue, by sending an alert to a chat channel.
