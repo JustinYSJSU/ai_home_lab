@@ -36,11 +36,11 @@ def scan():
     if not MEDIA_DIR.exists():
         print(f"Media directory {MEDIA_DIR} does not exist or drive is not mounted.")
         return
-    
+
     categories = defaultdict(lambda: defaultdict(int))
     movie_files = []
     total_files = 0
-    
+
     for path in MEDIA_DIR.rglob("*"):
         if path.name.startswith("._"):  # macOS metadata files
             continue
@@ -48,7 +48,7 @@ def scan():
             rel = path.relative_to(MEDIA_DIR)
             parts = rel.parts
             category = parts[0] if len(parts) > 1 else "Root"
-            
+
             if category.lower() == "movies":
                 movie_files.append(path.name)
             else:
@@ -61,7 +61,7 @@ def scan():
         print(f"\n🎬 [Movies] ({len(movie_files)} items):")
         for m in sorted(movie_files):
             print(f"  • {format_name(m)}")
-            
+
     for cat, subfolders in sorted(categories.items()):
         if cat.lower() == "movies":
             continue
