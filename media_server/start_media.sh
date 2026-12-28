@@ -1,1 +1,0 @@
-# Media server helper script
