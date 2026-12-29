@@ -21,8 +21,7 @@ def format_name(name):
     path = Path(name)
     base = path.stem if path.suffix.lower() in EXTENSIONS else name
     base = base.replace("-", " ").replace("_", " ")
-    # Capitalize whole words, treating apostrophes as part of the word
-    return re.sub(r"[^\W\d_]+(?:['’][^\W\d_]+)*", lambda m: m.group().capitalize(), base)
+    return " ".join(word.capitalize() for word in base.split())
 
 def scan():
     """Print a summary of the media files under MEDIA_DIR.
@@ -30,8 +29,6 @@ def scan():
     Movies are listed by title. Other categories (top-level folders) show a
     file count for each subfolder or loose file. Files directly in MEDIA_DIR
     are grouped under "Root". macOS "._" metadata files are skipped.
-
-    Prints a message and returns early if MEDIA_DIR does not exist.
     """
     if not MEDIA_DIR.exists():
         print(f"Media directory {MEDIA_DIR} does not exist or drive is not mounted.")
@@ -44,18 +41,6 @@ def scan():
     for path in MEDIA_DIR.rglob("*"):
         if path.name.startswith("._"):  # macOS metadata files
             continue
-    # Remove extension if file, replace hyphens/underscores with spaces, and title case
-    base = Path(name).stem
-    return base.replace("-", " ").replace("_", " ").title()
-
-def scan():
-    if not MEDIA_DIR.exists():
-        print(f"Media directory {MEDIA_DIR} does not exist or drive is not mounted.")
-        return
-    categories = defaultdict(lambda: defaultdict(int))
-    movie_files = []
-    total_files = 0
-    for path in MEDIA_DIR.rglob("*"):
         if path.is_file() and path.suffix.lower() in EXTENSIONS:
             rel = path.relative_to(MEDIA_DIR)
             parts = rel.parts
@@ -64,11 +49,7 @@ def scan():
             if category.lower() == "movies":
                 movie_files.append(path.name)
             else:
-                subfolder = parts[1] if len(parts) > 1 else parts[0]
-            if category.lower() == "movies":
-                movie_files.append(path.name)
-            else:
-                subfolder = parts[1] if len(parts) > 2 else parts[0]
+                subfolder = parts[1] if len(parts) >= 2 else parts[0]
                 categories[category][subfolder] += 1
             total_files += 1
 
@@ -77,6 +58,7 @@ def scan():
         print(f"\n🎬 [Movies] ({len(movie_files)} items):")
         for m in sorted(movie_files):
             print(f"  • {format_name(m)}")
+            
     for cat, subfolders in sorted(categories.items()):
         if cat.lower() == "movies":
             continue
