@@ -6,7 +6,7 @@ A small home lab on a Raspberry Pi that combines local media serving, scheduled 
 
 | Capability | Summary |
 | --- | --- |
-| Media server | Serves media on the local network |
+| Media server | Serves media on the local network and summarizes the library |
 | [System checks](#system-checks) | Monitors Pi, network and external SSD health on a schedule and alerts on problems |
 | [AI agent](#ai-agent) | Diagnoses the system, changes scripts and carries out tasks |
 | [Voice assistant](#voice-assistant) | Takes spoken requests and reads replies aloud |
@@ -26,6 +26,7 @@ flowchart TB
         Cron[Local cron] --> Checks[Health check scripts]
         Checks -->|issue found| Claw[OpenClaw messaging]
         Media[Media server]
+        Scan[scan_media.py] --> Library[(Media drive)]
         Checks --> SSD[(External SSD)]
     end
 
@@ -48,6 +49,10 @@ The lab runs on a CanaKit Raspberry Pi 4 4GB Starter Kit - 32GB (`PI4-4GB-STR32F
 | Ports | 2 x USB 3.0, 2 x USB 2.0, 2 x micro HDMI, USB-C power |
 | Kit extras | Case, fan, heat sinks, USB-C power supply |
 | Audio | External microphone and speaker |
+
+## Media server
+
+The lab serves media to devices on the local network. `media_server/scan_media.py` summarizes the library on the drive at `/mnt/media`: movies are listed by readable title, and other folders, such as music, are summarized with file counts.
 
 ## System checks
 
@@ -78,6 +83,7 @@ The microphone is turned off while the assistant speaks, so it doesn't hear itse
 | `system_checks/pi_health.sh` | Checks temperature, disk, memory and services |
 | `system_checks/network_health.sh` | Checks speed, ping and packet loss |
 | `system_checks/external_ssd_health.sh` | Checks the SSD's mount, free space, writability and errors |
+| `media_server/scan_media.py` | Summarizes the media library |
 | `voice/voice_claw.py` | Connects the microphone, agent and speaker |
 | [Vosk](https://alphacephei.com/vosk/) (`vosk-model-small-en-us-0.15`) | English speech recognition |
 | [Piper](https://github.com/OHF-Voice/piper1-gpl) (`en_US-lessac-medium`) | Speech synthesis |
@@ -85,7 +91,11 @@ The microphone is turned off while the assistant speaks, so it doesn't hear itse
 
 ## Testing
 
-Unit tests in `tests/test_voice_claw.py` cover the chime, speech output, agent error handling and wake word behavior. Piper, Vosk and the audio commands are faked, so the tests need no models or audio hardware. The health check scripts do not have automated tests yet.
+Unit tests in `tests/test_voice_claw.py` cover the chime, speech output, agent error handling and wake word behavior. Piper, Vosk and the audio commands are faked, so the tests need no models or audio hardware.
+
+`tests/test_scan_media.py` covers title formatting, file type filtering, grouping and counting, using temporary folders in place of the media drive.
+
+The health check scripts do not have automated tests yet.
 
 ## Privacy and security
 
