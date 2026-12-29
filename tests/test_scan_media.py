@@ -1,6 +1,9 @@
 """Tests for scan_media.py. Run with: pytest test_scan_media.py"""
+import sys
+from pathlib import Path
 import pytest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "media_server"))
 import scan_media
 
 
