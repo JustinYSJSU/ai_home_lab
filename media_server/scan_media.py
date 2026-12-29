@@ -49,6 +49,7 @@ def scan():
                 movie_files.append(path.name)
             else:
                 subfolder = parts[1] if len(parts) > 1 else parts[0]
+                categories[category][subfolder] += 1
             total_files += 1
 
     print(f"Found {total_files} media items:")
